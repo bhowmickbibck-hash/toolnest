@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="ToolNest India — free everyday calculators and useful online tools for students, businesses and everyone.">
+<title>ToolNest India — Everyday Tools. One Place.</title>
+<style>
+:root{--navy:#102b46;--navy2:#183d60;--blue:#2563eb;--ink:#17283b;--muted:#64748b;--bg:#f4f7fb;--line:#e2e8f0;--white:#fff;--green:#138a5b;--shadow:0 12px 35px rgba(16,43,70,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px #102b4622}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:850;font-size:21px;letter-spacing:-.5px;white-space:nowrap}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:19px}
+.navlinks{display:flex;gap:18px;margin-left:auto}.navlinks a{color:#d8e5f1;text-decoration:none;font-size:14px}.navlinks a:hover{color:#fff}
+.lang{border:1px solid #ffffff55;background:#183d60;color:#fff;padding:9px 10px;border-radius:9px}
+main{max-width:1180px;margin:auto;padding:28px 22px 60px}
+.hero{background:linear-gradient(120deg,#102b46,#1c4c76);border-radius:22px;padding:42px;color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff22;border-radius:50%;right:7%;top:-100px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#b8d7f3;font-weight:750}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-1.8px;margin:12px 0}
+.hero p{color:#d4e4f1;max-width:560px;line-height:1.7;margin:0 0 22px}
+.searchbox{display:flex;max-width:570px;background:#fff;padding:6px;border-radius:12px;box-shadow:0 8px 24px #06182b33;position:relative;z-index:2}
+.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:12px;color:var(--ink)}
+.searchbox button{border:0;background:var(--blue);color:#fff;padding:0 18px;border-radius:8px;font-weight:700}
+.hero-art{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:300px;margin:auto}
+.float-card{background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(8px);padding:17px;border-radius:15px;min-height:100px}
+.float-card b{display:block;font-size:25px;margin-bottom:6px}.float-card span{font-size:12px;color:#d7e7f5}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 16px}
+h2{font-size:23px;letter-spacing:-.5px;margin:0}.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.pill{border:1px solid var(--line);background:#fff;color:#41546a;padding:9px 14px;border-radius:30px;font-size:13px}
+.pill.active,.pill:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;text-align:left;box-shadow:0 2px 8px #102b4607;transition:.2s;min-height:150px;color:var(--ink)}
+.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b9cbe0}
+.tool-icon{width:42px;height:42px;border-radius:12px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-size:21px;margin-bottom:13px}
+.tool-card strong{display:block;font-size:15px}.tool-card small{display:block;color:var(--muted);line-height:1.5;margin-top:6px}
+.tool-card .tag{font-size:10px;color:#55718d;text-transform:uppercase;letter-spacing:.8px;font-weight:750;margin-bottom:6px;display:block}
+.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
+.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px}.feature b{display:block;margin:8px 0}.feature p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+footer{background:#0c2238;color:#d5e3ef;padding:30px 22px}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer small{color:#9db2c7;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;background:#06182bcc;z-index:50;padding:18px;overflow:auto;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.dialog{background:#fff;width:min(560px,100%);border-radius:18px;padding:24px;box-shadow:0 20px 70px #0004;max-height:90vh;overflow:auto}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.dialog h3{margin:0;font-size:21px}.close{border:0;background:#eef2f7;border-radius:9px;width:36px;height:36px;font-size:20px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-size:13px;color:#52657a;font-weight:650}
+.field input,.field select,.field textarea{width:100%;border:1px solid #d6e0ea;border-radius:9px;padding:11px;background:#fff;outline-color:var(--blue)}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:750}
+.result{background:#eef6ff;border:1px solid #cfe1f7;border-radius:11px;padding:14px;margin-top:15px;line-height:1.6;white-space:pre-wrap}
+.result strong{font-size:21px;color:#174d86}
+.note{font-size:12px;color:#75869a;line-height:1.5;margin-top:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:650px){.nav{padding:12px 15px}.navlinks{display:none}main{padding:18px 14px 42px}.hero{padding:27px 21px;border-radius:17px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.tool-card{padding:14px;min-height:145px}.feature-row{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.lang{margin-left:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="logo" href="#"><span class="logo-mark">▦</span><span>ToolNest <small style="font-size:10px;color:#b8d7f3;letter-spacing:1px">INDIA</small></span></a>
+    <div class="navlinks"><a href="#tools" data-i="navTools">All Tools</a><a href="#categories" data-i="navCategories">Categories</a><a href="#about" data-i="navAbout">About</a></div>
+    <select class="lang" id="language" aria-label="Select language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select>
+  </nav>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow" data-i="eyebrow">SMART TOOLS FOR EVERYDAY TASKS</div>
+  <h1 data-i="headline">Everyday Tools.<br>One Place.</h1>
+  <p data-i="heroText">Simple, useful and free online tools for students, businesses and everyday life. No sign-up needed.</p>
+  <div class="searchbox"><input id="search" type="search" placeholder="Search a tool..." data-ph="searchPh"><button id="searchBtn" data-i="searchBtn">Search</button></div>
+ </div>
+ <div class="hero-art" aria-hidden="true">
+  <div class="float-card"><b>％</b><span>Percentage</span></div><div class="float-card"><b>▤</b><span>Invoice</span></div>
+  <div class="float-card"><b>⌁</b><span>Word Count</span></div><div class="float-card"><b>◷</b><span>Date Tools</span></div>
+ </div>
+</section>
+<section id="tools">
+ <div class="section-head"><div><h2 data-i="popular">Popular tools</h2><p class="sub" data-i="popularSub">Choose a tool and get your result instantly.</p></div></div>
+ <div class="pills" id="categories">
+  <button class="pill active" data-cat="all" data-i="all">All tools</button>
+  <button class="pill" data-cat="student" data-i="student">Student</button>
+  <button class="pill" data-cat="business" data-i="business">Business</button>
+  <button class="pill" data-cat="daily" data-i="daily">Daily utility</button>
+ </div>
+ <div class="grid" id="toolGrid"></div>
+</section>
+<section id="about">
+ <div class="section-head"><div><h2 data-i="why">Why ToolNest?</h2><p class="sub" data-i="whySub">Designed to make everyday tasks simpler.</p></div></div>
+ <div class="feature-row">
+  <div class="feature"><span>⚡</span><b data-i="fastTitle">Fast & simple</b><p data-i="fastText">Open a tool, enter your values and get an instant result.</p></div>
+  <div class="feature"><span>🔒</span><b data-i="privateTitle">Privacy-minded</b><p data-i="privateText">Calculations run in your browser. Your entered values are not sent to a server.</p></div>
+  <div class="feature"><span>📱</span><b data-i="mobileTitle">Mobile friendly</b><p data-i="mobileText">Use ToolNest on your phone, tablet or computer.</p></div>
+ </div>
+</section>
+</main>
+<footer><div class="footer-inner"><div><a class="logo" href="#"><span class="logo-mark">▦</span>ToolNest India</a><small data-i="footerTag">Everyday Tools. One Place.</small></div><small>© <span id="year"></span> ToolNest India · <span data-i="footerNote">Free tools for everyday use.</span><br><span data-i="disclaimer">Results are for general information. Verify important financial or official calculations.</span></small></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><div class="dialog-top"><h3 id="modalTitle">Tool</h3><button class="close" id="closeModal" aria-label="Close">×</button></div><div id="toolForm"></div><div id="toolResult" aria-live="polite"></div></div></div>
+<script>
+const translations={
+en:{navTools:"All Tools",navCategories:"Categories",navAbout:"About",eyebrow:"SMART TOOLS FOR EVERYDAY TASKS",headline:"Everyday Tools.<br>One Place.",heroText:"Simple, useful and free online tools for students, businesses and everyday life. No sign-up needed.",searchPh:"Search a tool...",searchBtn:"Search",popular:"Popular tools",popularSub:"Choose a tool and get your result instantly.",all:"All tools",student:"Student",business:"Business",daily:"Daily utility",why:"Why ToolNest?",whySub:"Designed to make everyday tasks simpler.",fastTitle:"Fast & simple",fastText:"Open a tool, enter your values and get an instant result.",privateTitle:"Privacy-minded",privateText:"Calculations run in your browser. Your entered values are not sent to a server.",mobileTitle:"Mobile friendly",mobileText:"Use ToolNest on your phone, tablet or computer.",footerTag:"Everyday Tools. One Place.",footerNote:"Free tools for everyday use.",disclaimer:"Results are for general information. Verify important financial or official calculations.",noResults:"No tools found. Try another search.",open:"Open tool",calculate:"Calculate",clear:"Clear",result:"Result",invalid:"Please enter valid values.",days:"days",years:"years",months:"months",words:"Words",characters:"Characters",gstNote:"For estimates only. Confirm the applicable GST rate before invoicing.",invoiceNote:"This is a simple estimate, not a tax invoice."},
+bn:{navTools:"সব টুল",navCategories:"বিভাগ",navAbout:"পরিচিতি",eyebrow:"প্রতিদিনের কাজের স্মার্ট টুল",headline:"প্রতিদিনের প্রয়োজনীয় টুল।<br>এক জায়গায়।",heroText:"শিক্ষার্থী, ব্যবসা ও দৈনন্দিন কাজের জন্য সহজ ও বিনামূল্যের অনলাইন টুল। সাইন-আপ লাগবে না।",searchPh:"টুল খুঁজুন...",searchBtn:"খুঁজুন",popular:"জনপ্রিয় টুল",popularSub:"টুল বেছে নিন এবং সঙ্গে সঙ্গে ফলাফল পান।",all:"সব টুল",student:"শিক্ষার্থী",business:"ব্যবসা",daily:"দৈনন্দিন",why:"কেন ToolNest?",whySub:"দৈনন্দিন কাজ সহজ করার জন্য তৈরি।",fastTitle:"দ্রুত ও সহজ",fastText:"টুল খুলুন, তথ্য দিন এবং সঙ্গে সঙ্গে ফলাফল পান।",privateTitle:"গোপনীয়তার প্রতি যত্নশীল",privateText:"হিসাব আপনার ব্রাউজারেই হয়। আপনার দেওয়া তথ্য সার্ভারে পাঠানো হয় না।",mobileTitle:"মোবাইল উপযোগী",mobileText:"ফোন, ট্যাবলেট বা কম্পিউটারে ব্যবহার করুন।",footerTag:"প্রতিদিনের প্রয়োজনীয় টুল। এক জায়গায়।",footerNote:"দৈনন্দিন ব্যবহারের বিনামূল্যের টুল।",disclaimer:"ফলাফল সাধারণ তথ্যের জন্য। গুরুত্বপূর্ণ আর্থিক বা সরকারি হিসাব যাচাই করুন।",noResults:"কোনো টুল পাওয়া যায়নি। অন্যভাবে খুঁজুন।",open:"টুল খুলুন",calculate:"হিসাব করুন",clear:"মুছুন",result:"ফলাফল",invalid:"সঠিক তথ্য দিন।",days:"দিন",years:"বছর",months:"মাস",words:"শব্দ",characters:"অক্ষর",gstNote:"এটি আনুমানিক হিসাব। ইনভয়েসের আগে প্রযোজ্য GST হার যাচাই করুন।",invoiceNote:"এটি একটি সাধারণ অনুমান, কর-ইনভয়েস নয়।"},
+hi:{navTools:"सभी टूल",navCategories:"श्रेणियाँ",navAbout:"हमारे बारे में",eyebrow:"रोज़मर्रा के कामों के स्मार्ट टूल",headline:"रोज़मर्रा के टूल।<br>एक ही जगह।",heroText:"छात्रों, व्यवसायों और दैनिक उपयोग के लिए सरल और मुफ़्त ऑनलाइन टूल। साइन-अप की ज़रूरत नहीं।",searchPh:"टूल खोजें...",searchBtn:"खोजें",popular:"लोकप्रिय टूल",popularSub:"टूल चुनें और तुरंत परिणाम पाएँ।",all:"सभी टूल",student:"छात्र",business:"व्यवसाय",daily:"दैनिक उपयोग",why:"ToolNest क्यों?",whySub:"रोज़मर्रा के काम आसान बनाने के लिए।",fastTitle:"तेज़ और आसान",fastText:"टूल खोलें, जानकारी भरें और तुरंत परिणाम पाएँ।",privateTitle:"गोपनीयता का ध्यान",privateText:"गणना आपके ब्राउज़र में होती है। आपकी जानकारी सर्वर पर नहीं भेजी जाती।",mobileTitle:"मोबाइल के अनुकूल",mobileText:"फ़ोन, टैबलेट या कंप्यूटर पर उपयोग करें।",footerTag:"रोज़मर्रा के टूल। एक ही जगह।",footerNote:"दैनिक उपयोग के लिए मुफ़्त टूल।",disclaimer:"परिणाम सामान्य जानकारी के लिए हैं। महत्वपूर्ण वित्तीय या आधिकारिक गणना जाँच लें।",noResults:"कोई टूल नहीं मिला। दूसरी खोज आज़माएँ।",open:"टूल खोलें",calculate:"गणना करें",clear:"साफ़ करें",result:"परिणाम",invalid:"कृपया सही जानकारी भरें।",days:"दिन",years:"वर्ष",months:"महीने",words:"शब्द",characters:"अक्षर",gstNote:"यह केवल अनुमान है। बिल बनाने से पहले लागू GST दर की पुष्टि करें।",invoiceNote:"यह एक सामान्य अनुमान है, टैक्स इनवॉइस नहीं।"}
+};
+let lang="en",activeCat="all";
+const tools=[
+{id:"percentage",cat:"student",icon:"％",name:{en:"Percentage Calculator",bn:"শতাংশ ক্যালকুলেটর",hi:"प्रतिशत कैलकुलेटर"},desc:{en:"Find a percentage or calculate percentage change.",bn:"শতাংশ বা শতকরা পরিবর্তন বের করুন।",hi:"प्रतिशत या प्रतिशत बदलाव निकालें।"}},
+{id:"attendance",cat:"student",icon:"✓",name:{en:"Attendance Calculator",bn:"উপস্থিতি ক্যালকুলেটর",hi:"उपस्थिति कैलकुलेटर"},desc:{en:"Check attendance percentage and classes needed.",bn:"উপস্থিতির হার ও প্রয়োজনীয় ক্লাস হিসাব করুন।",hi:"उपस्थिति प्रतिशत और ज़रूरी कक्षाएँ जानें।"}},
+{id:"grade",cat:"student",icon:"★",name:{en:"Grade Calculator",bn:"গ্রেড ক্যালকুলেটর",hi:"ग्रेड कैलकुलेटर"},desc:{en:"Calculate marks percentage from obtained and total marks.",bn:"প্রাপ্ত ও মোট নম্বর থেকে শতাংশ হিসাব করুন।",hi:"प्राप्त और कुल अंकों से प्रतिशत निकालें।"}},
+{id:"study",cat:"student",icon:"◷",name:{en:"Study Time Planner",bn:"পড়ার সময় পরিকল্পক",hi:"पढ़ाई समय योजनाकार"},desc:{en:"Split your available study time into sessions.",bn:"পড়ার সময়কে কয়েকটি সেশনে ভাগ করুন।",hi:"पढ़ाई के समय को सत्रों में बाँटें।"}},
+{id:"gst",cat:"business",icon:"₹",name:{en:"GST Calculator",bn:"GST ক্যালকুলেটর",hi:"GST कैलकुलेटर"},desc:{en:"Estimate GST amount and total price.",bn:"GST-এর পরিমাণ ও মোট দাম হিসাব করুন।",hi:"GST राशि और कुल कीमत का अनुमान लगाएँ।"}},
+{id:"profit",cat:"business",icon:"↗",name:{en:"Profit Calculator",bn:"লাভ ক্যালকুলেটর",hi:"लाभ कैलकुलेटर"},desc:{en:"Calculate profit, margin and markup.",bn:"লাভ, মার্জিন ও মার্কআপ হিসাব করুন।",hi:"लाभ, मार्जिन और मार्कअप निकालें।"}},
+{id:"discount",cat:"business",icon:"％",name:{en:"Discount Calculator",bn:"ডিসকাউন্ট ক্যালকুলেটর",hi:"छूट कैलकुलेटर"},desc:{en:"Find the final price after a discount.",bn:"ছাড়ের পর চূড়ান্ত দাম বের করুন।",hi:"छूट के बाद अंतिम कीमत निकालें।"}},
+{id:"invoice",cat:"business",icon:"▤",name:{en:"Simple Invoice Estimator",bn:"সাধারণ ইনভয়েস হিসাব",hi:"सरल इनवॉइस अनुमान"},desc:{en:"Estimate subtotal, tax and total for an item.",bn:"পণ্যের দাম, কর ও মোট হিসাব করুন।",hi:"वस्तु की कीमत, कर और कुल जोड़ें।"}},
+{id:"word",cat:"daily",icon:"Aa",name:{en:"Word Counter",bn:"শব্দ গণনা",hi:"शब्द गणक"},desc:{en:"Count words, characters and sentences.",bn:"শব্দ, অক্ষর ও বাক্য গণনা করুন।",hi:"शब्द, अक्षर और वाक्य गिनें।"}},
+{id:"age",cat:"daily",icon:"🎂",name:{en:"Age Calculator",bn:"বয়স ক্যালকুলেটর",hi:"आयु कैलकुलेटर"},desc:{en:"Calculate age from date of birth.",bn:"জন্মতারিখ থেকে বয়স হিসাব করুন।",hi:"जन्मतिथि से आयु निकालें।"}},
+{id:"unit",cat:"daily",icon:"⇄",name:{en:"Unit Converter",bn:"একক রূপান্তর",hi:"इकाई कनवर्टर"},desc:{en:"Convert length, weight and temperature.",bn:"দৈর্ঘ্য, ওজন ও তাপমাত্রা রূপান্তর করুন।",hi:"लंबाई, वज़न और तापमान बदलें।"}},
+{id:"date",cat:"daily",icon:"▦",name:{en:"Date Difference Calculator",bn:"তারিখের ব্যবধান",hi:"तारीख़ अंतर कैलकुलेटर"},desc:{en:"Find the number of days between two dates.",bn:"দুটি তারিখের মধ্যে দিনের সংখ্যা বের করুন।",hi:"दो तारीख़ों के बीच दिनों की संख्या जानें।"}}
+];
+const $=s=>document.querySelector(s), t=k=>translations[lang][k]||k;
+function renderText(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>el.innerHTML=t(el.dataset.i));document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));renderTools()}
+function renderTools(){
+ const q=$("#search").value.trim().toLowerCase(),list=tools.filter(x=>(activeCat==="all"||x.cat===activeCat)&&(!q||[x.name.en,x.name.bn,x.name.hi,x.desc.en].join(" ").toLowerCase().includes(q)));
+ $("#toolGrid").innerHTML=list.length?list.map(x=>`<button class="tool-card" data-tool="${x.id}"><span class="tag">${x.cat==="student"?t("student"):x.cat==="business"?t("business"):t("daily")}</span><span class="tool-icon">${x.icon}</span><strong>${x.name[lang]}</strong><small>${x.desc[lang]}</small></button>`).join(""):`<div class="empty">${t("noResults")}</div>`;
+ document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
+}
+function field(id,label,type="number",placeholder="",extra=""){return `<div class="field ${extra}"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" ${type==="number"?'step="any"':''}></div>`}
+function selectField(id,label,opts,extra=""){return `<div class="field ${extra}"><label for="${id}">${label}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select></div>`}
+function openTool(id){
+ const x=tools.find(a=>a.id===id);$("#modalTitle").textContent=x.name[lang];$("#toolResult").innerHTML="";
+ let f="";
+ if(id==="percentage")f=field("a",lang==="bn"?"মোট সংখ্যা":lang==="hi"?"कुल संख्या":"Total number")+field("b",lang==="bn"?"শতাংশ (%)":lang==="hi"?"प्रतिशत (%)":"Percentage (%)");
+ if(id==="attendance")f=field("a",lang==="bn"?"উপস্থিত ক্লাস":lang==="hi"?"उपस्थित कक्षाएँ":"Classes attended")+field("b",lang==="bn"?"মোট ক্লাস":lang==="hi"?"कुल कक्षाएँ":"Total classes")+field("c",lang==="bn"?"লক্ষ্য উপস্থিতি (%)":lang==="hi"?"लक्षित उपस्थिति (%)":"Target attendance (%)");
+ if(id==="grade")f=field("a",lang==="bn"?"প্রাপ্ত নম্বর":lang==="hi"?"प्राप्त अंक":"Marks obtained")+field("b",lang==="bn"?"মোট নম্বর":lang==="hi"?"कुल अंक":"Total marks");
+ if(id==="study")f=field("a",lang==="bn"?"মোট পড়ার সময় (মিনিট)":lang==="hi"?"कुल पढ़ाई समय (मिनट)":"Total study time (minutes)")+field("b",lang==="bn"?"সেশনের সংখ্যা":lang==="hi"?"सत्रों की संख्या":"Number of sessions");
+ if(id==="gst")f=field("a",lang==="bn"?"মূল দাম (₹)":lang==="hi"?"मूल कीमत (₹)":"Base price (₹)")+selectField("b","GST %",[[0,"0%"],[5,"5%"],[12,"12%"],[18,"18%"],[28,"28%"]]);
+ if(id==="profit")f=field("a",lang==="bn"?"বিক্রয় মূল্য (₹)":lang==="hi"?"विक्रय मूल्य (₹)":"Selling price (₹)")+field("b",lang==="bn"?"ক্রয়/খরচ (₹)":lang==="hi"?"लागत मूल्य (₹)":"Cost price (₹)");
+ if(id==="discount")f=field("a",lang==="bn"?"মূল দাম (₹)":lang==="hi"?"मूल कीमत (₹)":"Original price (₹)")+field("b",lang==="bn"?"ছাড় (%)":lang==="hi"?"छूट (%)":"Discount (%)");
+ if(id==="invoice")f=field("a",lang==="bn"?"পণ্যের দাম (₹)":lang==="hi"?"वस्तु की कीमत (₹)":"Item price (₹)")+field("b",lang==="bn"?"পরিমাণ":lang==="hi"?"मात्रा":"Quantity")+field("c",lang==="bn"?"কর (%)":lang==="hi"?"कर (%)":"Tax (%)");
+ if(id==="word")f=`<div class="field full"><label for="a">${lang==="bn"?"এখানে লেখা পেস্ট করুন":lang==="hi"?"यहाँ टेक्स्ट पेस्ट करें":"Paste or type your text"}</label><textarea id="a" rows="7" placeholder="Type here..."></textarea></div>`;
+ if(id==="age")f=field("a",lang==="bn"?"জন্মতারিখ":lang==="hi"?"जन्मतिथि":"Date of birth","date")+field("b",lang==="bn"?"যে তারিখ পর্যন্ত হিসাব":lang==="hi"?"किस तारीख़ तक":"Calculate up to","date");
+ if(id==="unit")f=selectField("c",lang==="bn"?"রূপান্তরের ধরন":lang==="hi"?"रूपांतरण प्रकार":"Conversion type",[["km-mi","Kilometres → Miles"],["mi-km","Miles → Kilometres"],["kg-lb","Kilograms → Pounds"],["lb-kg","Pounds → Kilograms"],["c-f","Celsius → Fahrenheit"],["f-c","Fahrenheit → Celsius"],["m-ft","Metres → Feet"],["ft-m","Feet → Metres"]])+field("a",lang==="bn"?"মান":lang==="hi"?"मान":"Value");
+ if(id==="date")f=field("a",lang==="bn"?"শুরুর তারিখ":lang==="hi"?"शुरुआती तारीख़":"Start date","date")+field("b",lang==="bn"?"শেষের তারিখ":lang==="hi"?"अंतिम तारीख़":"End date","date");
+ $("#toolForm").innerHTML=`<div class="formgrid">${f}</div><div style="display:flex;gap:9px;margin-top:16px"><button class="primary" id="calc">${t("calculate")}</button><button class="pill" id="reset">${t("clear")}</button></div>${id==="gst"?`<p class="note">${t("gstNote")}</p>`:""}${id==="invoice"?`<p class="note">${t("invoiceNote")}</p>`:""}`;
+ $("#calc").onclick=()=>calculate(id);$("#reset").onclick=()=>{$("#toolForm").querySelectorAll("input,textarea").forEach(e=>e.value="");$("#toolResult").innerHTML=""};
+ $("#modal").classList.add("open");document.body.style.overflow="hidden";
+}
+function num(id){return Number($("#"+id).value)}
+function money(n){return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2})}
+function show(s){$("#toolResult").innerHTML=`<div class="result"><b>${t("result")}</b><br>${s}</div>`}
+function calculate(id){
+ let a=num("a"),b=num("b"),c=$("#c")?num("c"):0,out="";
+ if(id==="word"){let s=$("#a").value.trim(),words=s?s.split(/\s+/).length:0,chars=s.length,sent=s?s.split(/[.!?]+/).filter(x=>x.trim()).length:0;out=`${t("words")}: <strong>${words}</strong><br>${t("characters")}: <strong>${chars}</strong><br>Sentences: <strong>${sent}</strong>`;show(out);return}
+ if(id==="age"){
+  let d=new Date($("#a").value+"T00:00:00"),end=new Date(($("#b").value||new Date().toISOString().slice(0,10))+"T00:00:00");
+  if(!$("#a").value||isNaN(d)||d>end){show(t("invalid"));return}
+  let y=end.getFullYear()-d.getFullYear(),m=end.getMonth()-d.getMonth(),days=end.getDate()-d.getDate();if(days<0){m--;days+=new Date(end.getFullYear(),end.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+  out=`<strong>${y}</strong> ${t("years")}, <strong>${m}</strong> ${t("months")}, <strong>${days}</strong> ${t("days")}`;show(out);return
+ }
+ if(id==="date"){
+  if(!$("#a").value||!$("#b").value){show(t("invalid"));return}
+  let d1=new Date($("#a").value+"T00:00:00"),d2=new Date($("#b").value+"T00:00:00");let days=Math.round(Math.abs(d2-d1)/86400000);show(`<strong>${days}</strong> ${t("days")}`);return
+ }
+ if(id==="unit"){
+  if(!$("#a").value||!Number.isFinite(a)){show(t("invalid"));return}
+  const factors={"km-mi":.621371,"mi-km":1.60934,"kg-lb":2.20462,"lb-kg":.453592,"m-ft":3.28084,"ft-m":.3048};
+  const labels={"km-mi":"miles","mi-km":"kilometres","kg-lb":"pounds","lb-kg":"kilograms","m-ft":"feet","ft-m":"metres"};
+  let v=$("#c").value;if(v==="c-f")out=`<strong>${(a*9/5+32).toFixed(2)} °F</strong>`;else if(v==="f-c")out=`<strong>${((a-32)*5/9).toFixed(2)} °C</strong>`;else out=`<strong>${(a*factors[v]).toFixed(4)} ${labels[v]}</strong>`;show(out);return
+ }
+ if(!$("#a").value||!$("#b").value||!Number.isFinite(a)||!Number.isFinite(b)){show(t("invalid"));return}
+ if(id==="percentage"){out=b===0?`<strong>0%</strong>`:`<strong>${(a*b/100).toFixed(2)}</strong> (${b}% of ${a})`}
+ if(id==="attendance"){
+  if(b<=0||a<0||a>b||c<0||c>=100){show(t("invalid"));return}
+  let p=a/b*100,needed=c===100?(a===b?0:"Not achievable with finite classes"):Math.max(0,Math.ceil((c*b-a)/(1-c/100)));
+  out=`Attendance: <strong>${p.toFixed(2)}%</strong><br>Additional classes needed for ${c}%: <strong>${needed}</strong>`
+ }
+ if(id==="grade"){if(b<=0||a<0||a>b){show(t("invalid"));return}out=`<strong>${(a/b*100).toFixed(2)}%</strong>`}
+ if(id==="study"){if(a<=0||b<=0||!Number.isInteger(b)){show(t("invalid"));return}out=`Each session: <strong>${(a/b).toFixed(1)} minutes</strong>`}
+ if(id==="gst"){let tax=a*b/100;out=`GST: <strong>${money(tax)}</strong><br>Total: <strong>${money(a+tax)}</strong>`}
+ if(id==="profit"){let p=a-b,margin=a>0?p/a*100:0,markup=b>0?p/b*100:0;out=`Profit: <strong>${money(p)}</strong><br>Profit margin: <strong>${margin.toFixed(2)}%</strong><br>Markup: <strong>${markup.toFixed(2)}%</strong>`}
+ if(id==="discount"){if(a<0||b<0||b>100){show(t("invalid"));return}let saving=a*b/100;out=`You save: <strong>${money(saving)}</strong><br>Final price: <strong>${money(a-saving)}</strong>`}
+ if(id==="invoice"){if(a<0||b<=0||c<0){show(t("invalid"));return}let sub=a*b,tax=sub*c/100;out=`Subtotal: <strong>${money(sub)}</strong><br>Tax: <strong>${money(tax)}</strong><br>Total: <strong>${money(sub+tax)}</strong>`}
+ show(out);
+}
+$("#language").addEventListener("change",e=>{lang=e.target.value;renderText();if($("#modal").classList.contains("open"))$("#closeModal").click()});
+document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeCat=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));renderTools()}));
+$("#search").addEventListener("input",renderTools);$("#searchBtn").onclick=renderTools;
+$("#closeModal").onclick=()=>{$("#modal").classList.remove("open");document.body.style.overflow=""};
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#closeModal").click()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#closeModal").click()});
+$("#year").textContent=new Date().getFullYear();renderText();
+</script>
+</body>
+</html>
